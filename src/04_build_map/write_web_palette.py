@@ -21,7 +21,6 @@ PALETTE = {
     "RATE": [ml.RATE_NONE, *ml.RATE],  # no outlet, then five rate classes
     "RWI": ml.RWI,
     "BIV": ml.BIV,
-    "LISA": ml.LISA,
 }
 
 lines = ["// Written by src/04_build_map/write_web_palette.py from src/shared/map_layers.py; do not edit."]

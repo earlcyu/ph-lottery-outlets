@@ -2,7 +2,7 @@
 
 This note covers the first two phases of the study: collecting the data and building the two analysis-ready tables.
 It reports how complete each layer is and where the gaps sit, so the analysis knows what it stands on.
-It holds no models and no findings; those are in the [paper](paper.md#6-results) and on the [story site](https://earlcyu.github.io/ph-lottery-outlets/).
+It holds no models and no findings; those are in the [paper](https://docs.google.com/document/d/1n3PbKqhp37V4d2aXd0CinbDopqH9i0nJeQ-0ClixUCs/edit?usp=sharing) and on the [story site](https://earlcyu.github.io/ph-lottery-outlets/).
 
 Every number here is rebuilt by `./02_build_tables.sh` (or `./run_all.sh`) from the downloads in `data/raw/`; the machine-readable versions are in [`data/derived/`](../data/derived/) (`data_quality.json`, `quality_by_area.csv`, `quality_by_region.csv`, `pcso_geocoding.json`, `barangays_summary.json`, `popcen2024_validation.json`).
 Snapshots in this build: PCSO outlet map pulled 30 October 2026, OpenStreetMap extract of 29 October 2026, Overture release 2026-10-21.0.
@@ -63,7 +63,7 @@ The KML has no geometry: each outlet has its address, its PCSO area and a `GPSCo
 | `unplaced` | 5 | No town could be read | Not counted |
 
 Address matching runs offline against COD-AB names (town, then barangay inside it, inside the outlet's PCSO area), because the addresses carry some owners' names and are not sent to any geocoding service.
-Each status has its own column in both tables, so the analysis can drop the flagged points or add the town-only ones as sensitivity checks.
+Each status has its own column in both tables, so an analysis can drop the flagged points or add the town-only ones.
 12 address strings appear twice; they are kept, since one shop can hold more than one terminal.
 
 ### Coverage against PCSO's CY2023 annual report

@@ -84,7 +84,6 @@ body.embed .standalone{display:none}
     <label><input type="radio" name="measure" value="rate" checked> Outlets per 100,000 people</label>
     <label><input type="radio" name="measure" value="rwi"> Relative Wealth Index</label>
     <label><input type="radio" name="measure" value="bivariate"> Wealth &times; outlet rate</label>
-    <label><input type="radio" name="measure" value="lisa"> Residual hot spots (LISA)</label>
   </fieldset>
   <div class="buttons" id="scopes"><button id="go-ph" aria-pressed="false">Philippines</button><button id="go-ncr" aria-pressed="false">Metro Manila</button><button id="go-cebu" aria-pressed="false">Metro Cebu</button><button id="go-davao" aria-pressed="false">Metro Davao</button></div>
 
@@ -114,7 +113,7 @@ body.embed .standalone{display:none}
 </aside>
 <div id="map"></div>
 
-<!-- RATE, RWI, BIV and LISA: the Atlas data palette, written from src/shared/map_layers.py -->
+<!-- RATE, RWI and BIV: the Atlas data palette, written from src/shared/map_layers.py -->
 <script src="palette.js"></script>
 <script>
 // ?embed: shown inside the story page, which carries the title and the model table
@@ -141,14 +140,8 @@ function fill(measure) {
     RWI_BREAKS.forEach((b, i) => steps.push(b, RWI[i + 1]));
     return ["case", ["!", ["has", "rwi"]], "rgba(0,0,0,0)", steps];
   }
-  if (measure === "bivariate") {
-    const m = ["match", ["get", "bivariate"]];
-    Object.entries(BIV).forEach(([k, v]) => m.push(k, v));
-    m.push("rgba(0,0,0,0)");
-    return m;
-  }
-  const m = ["match", ["get", "lisa"]];
-  Object.entries(LISA).forEach(([k, v]) => m.push(k, v));
+  const m = ["match", ["get", "bivariate"]];
+  Object.entries(BIV).forEach(([k, v]) => m.push(k, v));
   m.push("rgba(0,0,0,0)");
   return m;
 }
@@ -165,7 +158,7 @@ function legend(measure) {
                     "0.1 to 0.35", "0.35 to 0.75", "0.75 or more (richer)"];
     el.innerHTML = RWI.map((c, i) => row(c, labels[i])).join("") +
       `<p class="caption">Relative Wealth Index (2021). A relative score, not income; its per-tile error is about 0.5.</p>`;
-  } else if (measure === "bivariate") {
+  } else {
     let g = '<div class="bigrid">';
     ["o2", "o1", "o0"].forEach((o, r) => {
       g += `<span>${["Above avg", "At/below avg", "No outlet"][r]}</span>`;
@@ -173,12 +166,6 @@ function legend(measure) {
     });
     g += '<span></span><span>Poorer</span><span></span><span>Richer</span></div>';
     el.innerHTML = g + `<p class="caption">Rows: outlet rate against the layer's overall rate. Columns: wealth terciles of people, within the country (tiles) or within each city (barangays).</p>`;
-  } else {
-    el.innerHTML = row(LISA["High-High"], "More outlets than modelled, among similar neighbours") +
-      row(LISA["Low-Low"], "Fewer outlets than modelled, among similar neighbours") +
-      row(LISA["High-Low"], "More than modelled, neighbours fewer") +
-      row(LISA["Low-High"], "Fewer than modelled, neighbours more") +
-      `<p class="caption">Local Moran's I of the count model's residuals (with urban share, no shops), p &lt; 0.05 by 999 permutations. Unshaded: no significant local cluster.</p>`;
   }
 }
 
@@ -187,8 +174,7 @@ function tooltip(p, kind) {
   const title = kind === "tiles" ? `${p.province} &middot; tile ${p.quadkey}` : `${p.adm4_name}, ${p.adm3_name}`;
   const rows = [["People (2024)", fmt(p.pop)], ["Outlets", fmt(p.outlets)], ["Per 100,000", fmt(p.rate_per_100k, 1)],
     ["RWI", `${fmt(p.rwi, 2)} &plusmn; ${fmt(p.rwi_error, 2)}`], ["Wealth quintile", p.quintile ? `${p.quintile} of 5` : "-"],
-    ["Shops (OSM + Overture)", fmt(p.shops)], ["Urban share", p.urban_share === undefined ? "-" : fmt(p.urban_share * 100) + "%"],
-    ["Model residual", fmt(p.quantile_residual, 2)], ["LISA", p.lisa]];
+    ["Shops (OSM + Overture)", fmt(p.shops)], ["Urban share", p.urban_share === undefined ? "-" : fmt(p.urban_share * 100) + "%"]];
   return `<div class="tt-title">${title}</div><table class="tt">${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>`;
 }
 
@@ -260,7 +246,7 @@ map.on("load", async () => {
 });
 
 let ready = false;
-const MEASURES = ["rate", "rwi", "bivariate", "lisa"];
+const MEASURES = ["rate", "rwi", "bivariate"];
 function setMeasure(measure) {
   document.querySelector(`input[name=measure][value=${measure}]`).checked = true;
   map.setPaintProperty("tiles-fill", "fill-color", fill(measure));
@@ -288,9 +274,8 @@ function renderRatios() {
     m.model === "count" && m.variant === variant);
   const cell = m => m ? `${fmt(m.ratio, 2)} <span>(${fmt(m.ci_low, 2)}-${fmt(m.ci_high, 2)})</span>` : "-";
   const rows = [["National, tiles", "National", "tile"], ["National, barangays", "National", "barangay"],
-                ["NCR, barangays", "NCR", "barangay"], ["NCR, tiles (low n)", "NCR", "tile"],
-                ["Metro Cebu, barangays", "Metro Cebu", "barangay"], ["Metro Cebu, tiles (low n)", "Metro Cebu", "tile"],
-                ["Metro Davao, barangays", "Metro Davao", "barangay"], ["Metro Davao, tiles (low n)", "Metro Davao", "tile"]];
+                ["NCR, barangays", "NCR", "barangay"], ["Metro Cebu, barangays", "Metro Cebu", "barangay"],
+                ["Metro Davao, barangays", "Metro Davao", "barangay"]];
   document.querySelector("#ratios tbody").innerHTML = rows.map(([label, s, u]) =>
     `<tr><td>${label}</td><td class="num">${cell(pick(s, u, "+ urban share"))}</td><td class="num">${cell(pick(s, u, "+ shops"))}</td></tr>`).join("");
   document.getElementById("ratio-caption").textContent =
