@@ -60,7 +60,7 @@ LEGEND_ROOM = {"cebu": 0.07, "davao": 0.12}  # figure fraction kept below the pa
 KEY = {"national": (0.66, 0.62, 0.24, 0.22), "ncr": (0.17, 0.13, 0.24, 0.17),  # bivariate key, figure fractions
        "cebu": (0.66, 0.1, 0.2, 0.17), "davao": (0.78, 0.1, 0.17, 0.17)}
 MAP_X = {"ncr": (0.3, 0.68)}  # bivariate map's left edge and width, figure fractions (default 0.02, 0.96)
-# Where each map sits in docs/paper.md, for its kicker: Metro Manila's bivariate map is the summary
+# Where each map sat in the original paper, for its kicker: Metro Manila's bivariate map is the summary
 # image (Figure 1); the rest are listed in Appendix B
 APPENDIX = atlas.kick("Appendix B", "Every figure and table")
 KICK = {("bivariate", "ncr"): atlas.kick("Summary")}

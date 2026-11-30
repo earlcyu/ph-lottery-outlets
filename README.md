@@ -115,8 +115,31 @@ Outlet points appear only in a local build of the map: PCSO's outlet list is nev
 
 GitHub Pages serves the site from the `main` branch and the `/docs` folder (Settings, Pages, Deploy from a branch).
 
+## Pipeline
+
+The code sits in one folder per phase under [`src/`](src/), named after the phase script at the repo root that runs it.
+The analysis is five narrative notebooks in [`notebooks/`](notebooks/), committed with their outputs; their logic lives as functions in [`src/03_analyse/`](src/03_analyse/), which the notebooks import.
+Shared helpers, including the Atlas Grid chart style, are in [`src/shared/`](src/shared/).
+
+| Phase script | Step | Script | Writes |
+|---|---|---|---|
+| `01_collect_data.sh` | Download every source | [`download_sources.sh`](src/01_collect_data/download_sources.sh), [`download_overture_places.py`](src/01_collect_data/download_overture_places.py) | `data/raw/` (gitignored) |
+| `02_build_tables.sh` | Read and check the 2024 census workbooks | [`read_census_2024.py`](src/02_build_tables/read_census_2024.py) | `data/work/`, `data/derived/popcen2024_validation.json` |
+| | Shop points and roads from OpenStreetMap | [`extract_osm_shops_and_roads.py`](src/02_build_tables/extract_osm_shops_and_roads.py) | `data/work/` (gitignored) |
+| | Barangays, 2024 census join, population and urban share on 100 m pixels, shops and roads per barangay | [`build_barangays.py`](src/02_build_tables/build_barangays.py) | `data/work/`, `data/derived/barangays_summary.json` |
+| | Parse PCSO GPS text, check it against the address, place outlets without coordinates | [`place_pcso_outlets.py`](src/02_build_tables/place_pcso_outlets.py) | `data/work/` (outlet rows), `data/derived/pcso_geocoding.json` |
+| | Tile and barangay tables, quality tables | [`build_tables.py`](src/02_build_tables/build_tables.py) | `data/derived/` |
+| `03_analyse.sh` | Outlets per 100,000 by wealth quintile, distributions, the PCSO CY2023 check | [`notebooks/01_descriptives.ipynb`](notebooks/01_descriptives.ipynb) | `results/tables/`, `results/figures/` |
+| | National count models | [`notebooks/02_count_models.ipynb`](notebooks/02_count_models.ipynb) | `data/work/` (model rows) |
+| | Within cities: Metro Manila, Metro Cebu and Metro Davao, side by side with the national results | [`notebooks/03_within_cities.ipynb`](notebooks/03_within_cities.ipynb) | `results/tables/`, `results/figures/` |
+| | Road distance to the nearest outlet by wealth quintile | [`notebooks/04_road_distance.ipynb`](notebooks/04_road_distance.ipynb) | `results/tables/` |
+| | Static choropleth maps of outlet density beside wealth | [`notebooks/05_maps.ipynb`](notebooks/05_maps.ipynb) | `results/figures/` |
+| | The PCSO background charts (Background) and the Results figures (Results) | [`pcso_background.py`](src/03_analyse/pcso_background.py), [`results_figures.py`](src/03_analyse/results_figures.py) | `results/figures/` |
+| `04_build_map.sh` | Web map vector tiles | [`build_map_tiles.py`](src/04_build_map/build_map_tiles.py) | `docs/map/data/` |
+| | Web map colours, from `map_layers.py` | [`write_web_palette.py`](src/04_build_map/write_web_palette.py) | `docs/map/palette.js` |
+
 ## Licence
 
 Code is MIT licensed (see [LICENSE](LICENSE)).
-The data keep their own licences, listed in the paper's [data sources](docs/paper.md#3-data-sources) and references, and the committed tables, figures and map tiles are built from them.
+The data keep their own licences, listed in the [paper](https://docs.google.com/document/d/1n3PbKqhp37V4d2aXd0CinbDopqH9i0nJeQ-0ClixUCs/edit?usp=sharing)'s data table, and the committed tables, figures and map tiles are built from them.
 The wealth values come from the Relative Wealth Index, which is CC BY-NC 4.0, so anything built on them is for non-commercial use with attribution.

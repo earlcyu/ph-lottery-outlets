@@ -56,12 +56,11 @@ def _named(colours):
     return [(c, c) for c in colours]
 
 
-def checks(rate=None, rwi=None, biv=None, categorical=None, map_categorical=None, no_outlet=None):
+def checks(rate=None, rwi=None, biv=None, categorical=None, no_outlet=None):
     rate = rate or ml.RATE
     rwi = rwi or ml.RWI
     biv = biv or ml.BIV
     categorical = categorical or atlas.CATEGORICAL
-    map_categorical = map_categorical or list(ml.LISA.values())
     no_outlet = no_outlet or ml.RATE_NONE
     ramp = [no_outlet, *rate]
     monotone = all(all(_oklab(b, v)[0] < _oklab(a, v)[0] for a, b in itertools.pairwise(ramp)) for v in VISIONS)
@@ -72,7 +71,6 @@ def checks(rate=None, rwi=None, biv=None, categorical=None, map_categorical=None
         "Wealth poles at matching depth": _worst([((rwi[i], rwi[i]), (rwi[-1 - i], rwi[-1 - i])) for i in range(3)]),
         "Bivariate, closest of 9 cells": _worst(itertools.combinations(biv.items(), 2)),
         "Categorical, adjacent": _worst(itertools.pairwise(_named(categorical))),
-        "Map categorical, any pair": _worst(itertools.combinations(_named(map_categorical), 2)),
     }
 
 
