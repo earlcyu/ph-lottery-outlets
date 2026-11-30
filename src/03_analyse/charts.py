@@ -3,9 +3,9 @@ The two static charts (the maps are in maps.py and docs/map/), drawn and saved t
 
   quintile_chart(q)  outlets per 100,000 people by wealth quintile, national tiles against the
                      barangays of NCR, Metro Cebu and Metro Davao (quintile_rates.png)
-  rate_ratio_chart(m) wealth rate ratios (and presence odds ratios) with 95% intervals for every
-                     model variant, one panel per scope (national and the three cities), barangays
-                     against tiles in each (rate_ratios.png)
+  rate_ratio_chart(m) wealth rate ratios with 95% intervals for every model variant, one panel
+                     per scope (national and the three cities); nationally barangays against
+                     tiles (rate_ratios.png)
 
 Used by notebooks/01_descriptives.ipynb and notebooks/03_within_cities.ipynb. Each function
 returns the saved file, which the notebook shows inline, so readers see the committed chart.
@@ -28,20 +28,14 @@ UNIT_MARK = {"barangay": {"color": atlas.ACCENT, "markerfacecolor": atlas.ACCENT
              "tile": {"color": atlas.SECOND, "markerfacecolor": atlas.BG}}
 PANEL_TITLE = {"National": "Philippines", "NCR": "Metro Manila (NCR)", "Metro Cebu": "Metro Cebu",
                "Metro Davao": "Metro Davao"}
-UNIT_LABEL = {"barangay": "Barangays (main unit in the cities; check nationally)",
-              "tile": "RWI tiles (main unit nationally; low-n check in the cities)"}
+UNIT_LABEL = {"barangay": "Barangays (main unit in the cities)",
+              "tile": "RWI tiles (main unit nationally)"}
 KICK = atlas.kick("Appendix B", "Every figure and table")
 SOURCE = ("Source: PCSO outlet map, Meta RWI, PSA 2024 census on WorldPop, GHSL, OpenStreetMap, Overture Maps, "
           "OCHA COD-AB.")
-ROWS = [("count", "wealth only"), ("count", "+ urban share"), ("count", "+ shops"), ("count", "+ shops and roads"),
-        ("count, spatial refit", "+ urban share"), ("count, spatial refit", "+ shops"),
-        ("presence", "+ urban share"), ("presence", "+ shops")]
-ROW_LABEL = {("count", "wealth only"): "Count: wealth only", ("count", "+ urban share"): "Count: + urban share",
-             ("count", "+ shops"): "Count: + shops", ("count", "+ shops and roads"): "Count: + shops and roads",
-             ("count, spatial refit", "+ urban share"): "Spatial refit: + urban share",
-             ("count, spatial refit", "+ shops"): "Spatial refit: + shops",
-             ("presence", "+ urban share"): "Presence (odds ratio): + urban share",
-             ("presence", "+ shops"): "Presence (odds ratio): + shops"}
+ROWS = ["wealth only", "+ urban share", "+ shops", "+ shops and roads"]
+ROW_LABEL = {"wealth only": "Wealth only", "+ urban share": "+ urban share", "+ shops": "+ shops",
+             "+ shops and roads": "+ shops and roads"}
 
 
 def _figure(figsize):
@@ -86,10 +80,9 @@ def quintile_chart(q):
 
 
 def rate_ratio_chart(m):
-    """m: the models table (sensitivity rows are left out). A missing mark is a model that was
-    not estimable or not run for that scope and unit."""
-    m = m[~m.model.str.startswith("count, sensitivity")]
-    rows = [r for r in ROWS if ((m.model == r[0]) & (m.variant == r[1])).any()]
+    """m: the models table. A missing mark is a model that was not estimable or not run for that
+    scope and unit."""
+    rows = [r for r in ROWS if (m.variant == r).any()]
     scopes = [s for s in SCOPE_ORDER if (m.scope == s).any()]
     lo = min(0.5, m.ci_low.min() * 0.9)
     hi = max(4, m.ci_high.max() * 1.1)
@@ -98,10 +91,10 @@ def rate_ratio_chart(m):
         fig = _figure((2.35 * len(scopes) + 2.4, 0.42 * len(rows) + 2.2))
         axes = fig.subplots(1, len(scopes), sharey=True)
         for ax, scope in zip(axes, scopes):
-            for j, (model, variant) in enumerate(rows):
+            for j, variant in enumerate(rows):
                 y = len(rows) - 1 - j
                 for unit in ("barangay", "tile"):
-                    d = m[(m.model == model) & (m.variant == variant) & (m.scope == scope) & (m.unit == unit)]
+                    d = m[(m.variant == variant) & (m.scope == scope) & (m.unit == unit)]
                     if d.empty:
                         continue
                     r = d.iloc[0]
@@ -125,7 +118,7 @@ def rate_ratio_chart(m):
             ax.set_title(PANEL_TITLE[scope], loc="left", **atlas.head(10.5))
         axes[0].set_yticks(range(len(rows)), [ROW_LABEL[r] for r in rows][::-1], fontsize=8.5)
         top_room = atlas.heading(fig, "Every national interval sits above 1; every Metro Manila interval includes 1",
-                                 "Wealth rate and odds ratios by model variant, Philippines and three metro areas",
+                                 "Negative binomial wealth rate ratio by control step, Philippines and three metro areas",
                                  kick=KICK)
         foot = atlas.source(fig, SOURCE, note="Per 1 national SD of RWI, with 95% intervals, log scale. Above 1: more "
                                               "outlets per person in richer places. The dashed line at 1 is no association.")

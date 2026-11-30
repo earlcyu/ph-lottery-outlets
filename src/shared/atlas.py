@@ -90,7 +90,7 @@ def mono(size, bold=False, **kw):
 
 
 def kick(section, subsection=None):
-    """A figure's kicker: where it sits in docs/paper.md, e.g. kick("Results", "RQ1: Outlets per
+    """A figure's kicker: where it sits in the paper, e.g. kick("Results", "RQ1: Outlets per
     person") is 'PH lotto outlets / Results / RQ1: Outlets per person'."""
     return " / ".join(p for p in ("PH lotto outlets", section, subsection) if p)
 

@@ -8,9 +8,7 @@ source "$(dirname "$0")/src/shared/setup.sh"
 require_tippecanoe
 require_inputs ./02_build_tables.sh data/derived/tiles.csv data/derived/barangays.csv \
   data/work/pcso_outlets.parquet data/work/barangay_geoms.parquet
-require_inputs ./03_analyse.sh results/tables/models.csv data/work/residuals_national_tiles.parquet \
-  data/work/residuals_ncr_barangays.parquet data/work/residuals_cebu_barangays.parquet \
-  data/work/residuals_davao_barangays.parquet
+require_inputs ./03_analyse.sh results/tables/models.csv
 
 run_python src/04_build_map/build_map_tiles.py
 run_python src/04_build_map/write_web_palette.py

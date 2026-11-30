@@ -1,22 +1,19 @@
 #!/usr/bin/env python3
 """
-The figures in section 6 (Results) of docs/paper.md (Figures 4 to 17 there), one per research
+The figures in the Results section of the paper (Figures 4 to 17 in the original numbering), one per research
 question and method, drawn from the committed tables in results/tables/ and saved to
-results/figures/. The file numbers are the order within section 6, not the paper's numbers:
+results/figures/. The file numbers keep their original order within Results (so some are skipped), not the
+paper's figure numbers:
 
-  RQ1, outlets per person (national, 2.4 km tiles; barangays alongside as the check)
+  RQ1, outlets per person (national, 2.4 km tiles; barangays alongside)
     fig01_rq1_outlet_rate.png     outlets per 100,000 people by wealth quintile
     fig02_rq1_no_outlet.png       share of people living in a tile with no outlet
     fig03_rq1_shops_urban.png     shops per 1,000 people and urban share
     fig04_rq1_count_model.png     negative binomial wealth rate ratio by control step
-    fig05_rq1_presence_model.png  logistic (any outlet) wealth odds ratio
-    fig06_rq1_checks.png          spatial refits and outlet sensitivities
   RQ2, within Metro Manila, Metro Cebu and Metro Davao (each city's own barangay quintiles)
     fig07_rq2_outlet_rate.png     outlets per 100,000 people
     fig08_rq2_shops.png           shops per 1,000 people
     fig09_rq2_count_model.png     negative binomial wealth rate ratio by control step
-    fig10_rq2_presence_model.png  logistic (any outlet) wealth odds ratio
-    fig11_rq2_checks.png          tile models and spatial refits
   RQ3, road distance to the nearest outlet
     fig12_rq3_road_national.png   median road distance and share within 2 km, national
     fig13_rq3_road_cities.png     median road distance in each city
@@ -244,43 +241,6 @@ def rq1_count_model(m):
         ["tile", "barangay"])
 
 
-def rq1_presence_model(m):
-    rows = []
-    for i, v in enumerate(["+ urban share", "+ shops"]):
-        rows.append((i, _model(m, "National", "tile", "presence", v), MARK["tile"], 0.15))
-        rows.append((i, _model(m, "National", "barangay", "presence", v), MARK["barangay"], -0.15))
-    a = _model(m, "National", "tile", "presence", "+ urban share")
-    b = _model(m, "National", "tile", "presence", "+ shops")
-    return _dot_figure(
-        "fig05_rq1_presence_model.png", KICK[1],
-        f"Wealth odds ratio of any outlet: {a.wealth_ratio:.2f} with urban share, {b.wealth_ratio:.2f} with shops",
-        "Logistic wealth odds ratio of at least one outlet, Philippines",
-        SOURCE["model"],
-        [(None, rows)], ["+ urban share", "+ shops"], 0.8, 5, ["tile", "barangay"])
-
-
-CHECKS = [("count", "Main model"), ("count, spatial refit", "Spatial refit"),
-          ("count, sensitivity: GPS points consistent with their address only", "GPS matches address only"),
-          ("count, sensitivity: adding outlets placed only at a town centre", "+ town-centre outlets")]
-
-
-def rq1_checks(m):
-    panels, vals = [], {}
-    for v, color in (("+ urban share", atlas.ACCENT), ("+ shops", atlas.SECOND)):
-        rows = [(i, _model(m, "National", "tile", model, v), _mark("tile", color), 0)
-                for i, (model, _) in enumerate(CHECKS)]
-        vals[v] = [r.wealth_ratio for _, r, _, _ in rows]
-        panels.append((f"Tiles, {v}", rows))
-    rng = lambda xs: f"{min(xs):.2f}-{max(xs):.2f}"
-    return _dot_figure(
-        "fig06_rq1_checks.png", KICK[1],
-        f"Across the checks the tile ratio stays at {rng(vals['+ urban share'])} with urban share "
-        f"and {rng(vals['+ shops'])} with shops",
-        "Tile wealth rate ratio across spatial refits and outlet sensitivities, Philippines",
-        SOURCE["model"],
-        panels, [label for _, label in CHECKS], 0.9, 3.2, None, width=8.6)
-
-
 # RQ2 ---------------------------------------------------------------------------------------
 
 def rq2_outlet_rate(q):
@@ -323,43 +283,6 @@ def rq2_count_model(m):
         SOURCE["model"],
         panels, ["Wealth only", "+ urban share", "+ shops", "+ shops and roads"], 0.5, 10, None, width=9.4,
         labels=False)
-
-
-def rq2_presence_model(m):
-    panels, shops = [], []
-    for scope, name in CITIES:
-        mk = _mark("barangay", atlas.CITY[name])
-        panels.append((name, [(i, _model(m, scope, "barangay", "presence", v), mk, 0)
-                              for i, v in enumerate(["+ urban share", "+ shops"])]))
-        shops.append(f"{name.removeprefix('Metro ')} {_model(m, scope, 'barangay', 'presence', '+ shops').wealth_ratio:.2f}")
-    return _dot_figure(
-        "fig10_rq2_presence_model.png", KICK[2],
-        f"Odds ratio of any outlet with shops: {shops[0]}, {shops[1]}, {shops[2]}",
-        "Logistic wealth odds ratio of at least one outlet, barangays in three metro areas",
-        SOURCE["model"],
-        panels, ["+ urban share", "+ shops"], 0.3, 16, None, width=9.4, labels=False)
-
-
-def rq2_checks(m):
-    labels = [f"Tiles: {v}" for v in VARIANTS] + ["Spatial refit: + urban share", "Spatial refit: + shops"]
-    panels, shops = [], []
-    for scope, name in CITIES:
-        color = atlas.CITY[name]
-        rows = [(i, _model(m, scope, "tile", "count", v), _mark("tile", color), 0) for i, v in enumerate(VARIANTS)]
-        for j, v in enumerate(["+ urban share", "+ shops"]):
-            for unit in ("barangay", "tile"):
-                r = _model(m, scope, unit, "count, spatial refit", v)
-                if r is not None:
-                    rows.append((4 + j, r, _mark(unit, color), 0))
-        panels.append((name, rows))
-        shops.append(f"{_model(m, scope, 'tile', 'count', '+ shops').wealth_ratio:.2f} in {name}")
-    return _dot_figure(
-        "fig11_rq2_checks.png", KICK[2],
-        f"On tiles with shops, the rate ratio is {shops[0]}, {shops[1]} and {shops[2]}",
-        "Wealth rate ratio on tiles and in spatial refits, three metro areas",
-        SOURCE["model"],
-        panels, labels, 0.5, 8, ["tile", "barangay"], width=9.4, labels=False, legend_color=atlas.INK,
-        note=f"Spatial refits on barangays in Metro Manila and Metro Cebu, on tiles in Metro Davao.\n{RATIO_NOTE}")
 
 
 # RQ3 ---------------------------------------------------------------------------------------
@@ -434,9 +357,8 @@ def main():
     m = pd.read_csv(TABLES / "models.csv")
     rd = pd.read_csv(TABLES / "road_distance.csv", dtype={"quintile": str})
     for path in (rq1_outlet_rate(q), rq1_no_outlet(q), rq1_shops_urban(q), rq1_count_model(m),
-                 rq1_presence_model(m), rq1_checks(m), rq2_outlet_rate(q), rq2_shops(q), rq2_count_model(m),
-                 rq2_presence_model(m), rq2_checks(m), rq3_road_national(rd), rq3_road_cities(rd),
-                 rq3_straight_line(rd)):
+                 rq2_outlet_rate(q), rq2_shops(q), rq2_count_model(m), rq3_road_national(rd),
+                 rq3_road_cities(rd), rq3_straight_line(rd)):
         print(path.relative_to(FIGURES.parents[1]))
 
 

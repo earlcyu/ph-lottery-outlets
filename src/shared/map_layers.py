@@ -21,10 +21,6 @@ RATE = atlas.SEQUENTIAL[1:]  # five classes, light to dark cobalt
 RWI = atlas.DIVERGING  # seven steps, poorer pink to richer cobalt
 BIV = atlas.BIVARIATE
 NO_PEOPLE = atlas.NO_PEOPLE
-# Local Moran's I clusters of the model residuals (web map only): cobalt and sky for more outlets
-# than modelled, pink and amber for fewer; no teal, so pink never sits beside it
-LISA = {"High-High": atlas.CATEGORICAL[0], "High-Low": atlas.CATEGORICAL[5], "Low-Low": atlas.CATEGORICAL[1],
-        "Low-High": atlas.CATEGORICAL[2]}
 
 
 def tile_xy(quadkeys):

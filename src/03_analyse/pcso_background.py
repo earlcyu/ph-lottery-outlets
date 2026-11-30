@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The two background charts in section 1.2 of docs/paper.md (Figures 2 and 3), saved to
+The two background charts in the paper's Background section (Figures 2 and 3), saved to
 results/figures/:
 
   gaming_revenue_chart() PCSO gaming revenue in 2024 by game: PHP 62.35 billion, of which the
