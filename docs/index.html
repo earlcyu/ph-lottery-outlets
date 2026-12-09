@@ -150,7 +150,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 
   <div class="wrap">
     <a class="brand" href="#top">Philippine Lottery Outlets</a>
     <nav class="links" aria-label="Sections">
-      <a href="#why">Why</a><a href="#map">Map</a><a href="#insights">Insights</a><a href="#method">Data and method</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
+      <a href="#why">Why</a><a href="#insights">Insights</a><a href="#map">Map</a><a href="#method">Data and method</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
     </nav>
   </div>
 </header>
@@ -159,10 +159,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 
 <div class="hero">
   <div class="wrap">
     <p class="kicker">PH LOTTO OUTLETS</p>
-    <p class="question">Are Philippine lotto outlets concentrated in poorer or richer neighborhoods?</p>
+    <p class="question">Are Philippine lottery outlets concentrated in poorer or richer neighborhoods?</p>
     <h1>Lotto outlets follow commerce, not poverty. In <mark>Metro Manila</mark>, access is more equal.</h1>
     <p class="answer"><strong>Lotto outlets are concentrated in richer areas, not poorer ones.</strong> Richer places have more and closer outlets nationally, but that gap mostly reflects where commerce is. But, in Metro Manila, that gap disappears: everyone lives near a lotto outlet and the lotto outlets per person are evenly distributed across wealth quintiles.</p>
-    <p class="byline"><span>Earl Yu</span><span>November 2026</span><a href="https://docs.google.com/document/d/1n3PbKqhp37V4d2aXd0CinbDopqH9i0nJeQ-0ClixUCs/edit?usp=sharing">Read the full paper</a></p>
+    <p class="byline"><span>Earl Christian Yu</span><span>04 November 2026</span><a href="https://docs.google.com/document/d/1n3PbKqhp37V4d2aXd0CinbDopqH9i0nJeQ-0ClixUCs/edit?usp=sharing">Read the full paper</a></p>
   </div>
 </div>
 
@@ -175,9 +175,66 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 
       </div>
       <div class="prose">
         <p>The lottery is often dubbed as "a tax on the poor" since poorer households spend a far bigger share of their income on lotto tickets than richer ones; Johnny Harris's video <a href="https://www.youtube.com/watch?v=3Yn_3HqfV1w"><em>The US Lottery is a Lie</em></a> makes that case for the US.</p>
-        <p>There are two ways to test this: <strong>access</strong> and <strong>spend</strong>. This study focuses on access: <strong>are Philippine lotto outlets concentrated in poorer or richer neighbourhoods?</strong> Spend, whether poorer households spend more on tickets, needs household budget data and is out of scope.</p>
+        <p>This got me thinking, if the lottery is a tax on the poor, are lotto outlets more concentrated in poorer areas? Outlet density and proximity represent supply and availability, which contribute to consumer participation. Furthermore, outlet locations reveal intention: if the government aims to target poorer people, then they would place more lotto outlets in poorer neighborhoods.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="block" id="insights" aria-labelledby="insights-h">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">THREE KEY INSIGHTS /</p>
+      <h2 id="insights-h">What the data tells us</h2>
+      <p>Wealth comes from Meta's Relative Wealth Index (RWI). Each wealth quintile holds the same number of people, from Q1, the poorest, to Q5, the richest.</p>
+    </div>
+
+    <article class="insight" id="insight-1">
+      <p class="lab">01 / THE COUNTRY</p>
+      <h3>Nationally, richer places have more lotto outlets per person, and the people there live closer to one</h3>
+      <div class="stats">
+        <div class="stat"><span class="n">31x</span><span class="l">more outlets per 100,000 people in the wealthiest quintile (12.7) than the poorest one (0.4)</span></div>
+        <div class="stat"><span class="n">11.5km vs 0.6km</span><span class="l">median road distance to the nearest outlet, poorest against richest wealth quintile</span></div>
+        <div class="stat"><span class="n">2% vs 92%</span><span class="l">of people within 2 km of an outlet by road, poorest against richest wealth quintile</span></div>
+      </div>
+      <p class="note">On access, the national picture is the reverse of "a tax on the poor": the poorest Filipinos have the fewest outlets and the furthest to go. 99.5% of people in the poorest wealth quintile live in a tile with no outlet, against 5.5% in the richest.</p>
+      <figure>
+        <img src="https://raw.githubusercontent.com/earlcyu/ph-lottery-outlets/main/results/figures/fig01_rq1_outlet_rate.png" alt="Bar chart: the richest quintile has 31 times the outlets per person of the poorest. Lotto outlets per 100,000 people by wealth quintile, Philippines: Q1 0.4, Q2 2.3, Q3 6.7, Q4 10.4, Q5 12.7." loading="lazy" width="1440" height="780">
+      </figure>
+    </article>
+
+    <article class="insight" id="insight-2">
+      <p class="lab">02 / THE REASON</p>
+      <h3>Outlets follow commerce, and that explains most of the rich-poor gap</h3>
+      <div class="stats">
+        <div class="stat"><span class="n">0.19 vs 5.74</span><span class="l">shops per 1,000 people, poorest against richest wealth quintile; the urban share rises from 38% to 99.8%</span></div>
+        <div class="stat"><span class="n">2.45 to 1.17</span><span class="l">the wealth rate ratio, with wealth only and then with urban share and shops held fixed</span></div>
+        <div class="stat"><span class="n">17%</span><span class="l">more outlets per person in a place one step richer, with the same urban share and shops</span></div>
+      </div>
+      <p class="note">A lotto terminal is a counter in a shop, a mall or a market, and in the Philippines shops cluster in towns, which are richer than the countryside around them. Most of the national gap is where shops and towns are: with urban share and shops held fixed, the wealth rate ratio falls from 2.45 to 1.17, a small lean towards richer places. The ratio is how many times as many outlets per person a place one standard deviation richer has (0.49 RWI points); 1 means no difference.</p>
+      <figure>
+        <img src="https://raw.githubusercontent.com/earlcyu/ph-lottery-outlets/main/results/figures/fig04_rq1_count_model.png" alt="Dot and interval chart: the wealth rate ratio falls from 2.45 with wealth only to 1.17 with shops held fixed. On 2.4 km tiles: wealth only 2.45 (2.23-2.69), + urban share 2.13 (1.96-2.32), + shops 1.17 (1.07-1.29), + shops and roads 1.24 (1.13-1.36). Every interval is above 1." loading="lazy" width="1520" height="816">
+      </figure>
+    </article>
+
+    <article class="insight" id="insight-3">
+      <p class="lab">03 / THE CITIES</p>
+      <h3>In Metro Manila, wealth makes no difference</h3>
+      <div class="stats">
+        <div class="stat"><span class="n">12.5 to 15.2</span><span class="l">outlets per 100,000 people in every Metro Manila wealth quintile</span></div>
+        <div class="stat"><span class="n">99%</span><span class="l">of Metro Manila's people live within 2 km of the nearest lotto outlet</span></div>
+        <div class="stat"><span class="n">0.4 to 0.5 km</span><span class="l">median road distance in every Metro Manila wealth quintile</span></div>
+      </div>
+      <p class="note">However, Metro Manila paints a different picture: an outlet within about 400 m for everyone, whatever their wealth. Almost everyone lives in urban cells and every wealth quintile has 5.1 to 7.5 shops per 1,000 people, so outlets are close to everyone. Metro Davao repeats the national gradient (12.5 km by road in its poorest wealth quintile against 0.7 km in its richest), and Metro Cebu sits in between.</p>
+      <figure class="ncr">
+        <a href="https://github.com/earlcyu/ph-lottery-outlets/blob/main/results/figures/map_ncr_bivariate.png"><img src="https://raw.githubusercontent.com/earlcyu/ph-lottery-outlets/main/results/figures/map_ncr_bivariate.png" alt="Map: in Metro Manila, poorer barangays have as many lotto outlets per person as richer ones. Barangays by wealth tercile and outlets per 100,000 people against the city rate of 14.1." loading="lazy" width="1156" height="1666"></a>
+      </figure>
+      <div class="maps3">
+      <figure>
+        <img src="https://raw.githubusercontent.com/earlcyu/ph-lottery-outlets/main/results/figures/fig13_rq3_road_cities.png" alt="Bar charts: median road distance is 0.4 to 0.5 km in every Metro Manila quintile and 12.5 to 0.7 km in Metro Davao. Metro Manila Q1 to Q5: 0.4, 0.5, 0.4, 0.4, 0.4 km. Metro Cebu: 4.5, 1.0, 0.7, 0.6, 0.8 km. Metro Davao: 12.5, 4.1, 1.6, 1.0, 0.7 km." loading="lazy" width="1800" height="780">
+      </figure>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -195,73 +252,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 
   </div>
 </section>
 
-<section class="block" id="insights" aria-labelledby="insights-h">
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">THREE KEY INSIGHTS /</p>
-      <h2 id="insights-h">What the data say</h2>
-      <p>Wealth comes from Meta's Relative Wealth Index (RWI). Each wealth quintile holds the same number of people, from Q1, the poorest, to Q5, the richest.</p>
-    </div>
-
-    <article class="insight" id="insight-1">
-      <p class="lab">01 / THE COUNTRY</p>
-      <h3>Nationally, richer places have more lotto outlets per person, and the people there live closer to one</h3>
-      <div class="stats">
-        <div class="stat"><span class="n">31x</span><span class="l">more outlets per 100,000 people in the wealthiest quintile (12.7) than the poorest one (0.4)</span></div>
-        <div class="stat"><span class="n">11.5km vs 0.6km</span><span class="l">median road distance to the nearest outlet, poorest against richest wealth quintile</span></div>
-        <div class="stat"><span class="n">2% vs 92%</span><span class="l">of people within 2 km of an outlet by road, poorest against richest wealth quintile</span></div>
-      </div>
-      <p class="note">On access, the national picture is the reverse of "a tax on the poor": the poorest Filipinos have the fewest outlets and the furthest to go. 99.5% of people in the poorest wealth quintile live in a tile with no outlet, against 5.5% in the richest.</p>
-      <figure>
-        <img src="https://raw.githubusercontent.com/earlcyu/ph-lottery-outlets/main/results/figures/fig01_rq1_outlet_rate.png" alt="Bar chart: the richest quintile has 31 times the outlets per person of the poorest. Lotto outlets per 100,000 people by wealth quintile, Philippines: Q1 0.4, Q2 2.3, Q3 6.7, Q4 10.4, Q5 12.7." loading="lazy" width="1440" height="780">
-        <figcaption>Figure 4 of the <a href="https://docs.google.com/document/d/1n3PbKqhp37V4d2aXd0CinbDopqH9i0nJeQ-0ClixUCs/edit?usp=sharing">paper</a>. Source: <a href="https://github.com/earlcyu/ph-lottery-outlets/blob/main/results/tables/quintile_rates.csv">quintile_rates.csv</a>.</figcaption>
-      </figure>
-    </article>
-
-    <article class="insight" id="insight-2">
-      <p class="lab">02 / THE REASON</p>
-      <h3>Outlets follow commerce, and that explains most of the rich-poor gap</h3>
-      <div class="stats">
-        <div class="stat"><span class="n">0.19 vs 5.74</span><span class="l">shops per 1,000 people, poorest against richest wealth quintile; the urban share rises from 38% to 99.8%</span></div>
-        <div class="stat"><span class="n">2.45 to 1.17</span><span class="l">the wealth rate ratio, with wealth only and then with urban share and shops held fixed</span></div>
-        <div class="stat"><span class="n">17%</span><span class="l">more outlets per person in a place one step richer, with the same urban share and shops</span></div>
-      </div>
-      <p class="note">A lotto terminal is a counter in a shop, a mall or a market, and in the Philippines shops cluster in towns, which are richer than the countryside around them. Most of the national gap is where shops and towns are: with urban share and shops held fixed, the wealth rate ratio falls from 2.45 to 1.17, a small lean towards richer places. The ratio is how many times as many outlets per person a place one standard deviation richer has (0.49 RWI points); 1 means no difference.</p>
-      <figure>
-        <img src="https://raw.githubusercontent.com/earlcyu/ph-lottery-outlets/main/results/figures/fig04_rq1_count_model.png" alt="Dot and interval chart: the wealth rate ratio falls from 2.45 with wealth only to 1.17 with shops held fixed. On 2.4 km tiles: wealth only 2.45 (2.23-2.69), + urban share 2.13 (1.96-2.32), + shops 1.17 (1.07-1.29), + shops and roads 1.24 (1.13-1.36). Every interval is above 1." loading="lazy" width="1520" height="816">
-        <figcaption>Figure 7 of the <a href="https://docs.google.com/document/d/1n3PbKqhp37V4d2aXd0CinbDopqH9i0nJeQ-0ClixUCs/edit?usp=sharing">paper</a>. Source: <a href="https://github.com/earlcyu/ph-lottery-outlets/blob/main/results/tables/models.csv">models.csv</a>.</figcaption>
-      </figure>
-    </article>
-
-    <article class="insight" id="insight-3">
-      <p class="lab">03 / THE CITIES</p>
-      <h3>In Metro Manila, wealth makes no difference</h3>
-      <div class="stats">
-        <div class="stat"><span class="n">12.5 to 15.2</span><span class="l">outlets per 100,000 people in every Metro Manila wealth quintile</span></div>
-        <div class="stat"><span class="n">99%</span><span class="l">of Metro Manila's people live within 2 km of the nearest lotto outlet</span></div>
-        <div class="stat"><span class="n">0.4 to 0.5 km</span><span class="l">median road distance in every Metro Manila wealth quintile</span></div>
-      </div>
-      <p class="note">However, Metro Manila paints a different picture: an outlet within about 400 m for everyone, whatever their wealth. Almost everyone lives in urban cells and every wealth quintile has 5.1 to 7.5 shops per 1,000 people, so outlets are close to everyone. Metro Davao repeats the national gradient (12.5 km by road in its poorest wealth quintile against 0.7 km in its richest), and Metro Cebu sits in between.</p>
-      <figure class="ncr">
-        <a href="https://github.com/earlcyu/ph-lottery-outlets/blob/main/results/figures/map_ncr_bivariate.png"><img src="https://raw.githubusercontent.com/earlcyu/ph-lottery-outlets/main/results/figures/map_ncr_bivariate.png" alt="Map: in Metro Manila, poorer barangays have as many lotto outlets per person as richer ones. Barangays by wealth tercile and outlets per 100,000 people against the city rate of 14.1." loading="lazy" width="1156" height="1666"></a>
-        <figcaption>Figure 1 of the <a href="https://docs.google.com/document/d/1n3PbKqhp37V4d2aXd0CinbDopqH9i0nJeQ-0ClixUCs/edit?usp=sharing">paper</a>; select the map to open it full size. Source: <a href="https://github.com/earlcyu/ph-lottery-outlets/blob/main/data/derived/barangays.csv">barangays.csv</a>.</figcaption>
-      </figure>
-      <div class="maps3">
-      <figure>
-        <img src="https://raw.githubusercontent.com/earlcyu/ph-lottery-outlets/main/results/figures/fig13_rq3_road_cities.png" alt="Bar charts: median road distance is 0.4 to 0.5 km in every Metro Manila quintile and 12.5 to 0.7 km in Metro Davao. Metro Manila Q1 to Q5: 0.4, 0.5, 0.4, 0.4, 0.4 km. Metro Cebu: 4.5, 1.0, 0.7, 0.6, 0.8 km. Metro Davao: 12.5, 4.1, 1.6, 1.0, 0.7 km." loading="lazy" width="1800" height="780">
-        <figcaption>Figure 16 of the <a href="https://docs.google.com/document/d/1n3PbKqhp37V4d2aXd0CinbDopqH9i0nJeQ-0ClixUCs/edit?usp=sharing">paper</a>. Source: <a href="https://github.com/earlcyu/ph-lottery-outlets/blob/main/results/tables/road_distance.csv">road_distance.csv</a>.</figcaption>
-      </figure>
-      </div>
-    </article>
-  </div>
-</section>
-
 <section class="block" id="method" aria-labelledby="method-h">
   <div class="wrap">
     <div class="head">
       <p class="kicker">DATA AND METHODOLOGY /</p>
       <h2 id="method-h">How it was measured</h2>
-      <p>The full design and models are in the paper's <a href="https://docs.google.com/document/d/1n3PbKqhp37V4d2aXd0CinbDopqH9i0nJeQ-0ClixUCs/edit?usp=sharing">methodology</a>.</p>
     </div>
     <div class="two">
       <div class="prose">
@@ -292,7 +287,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 
         </div>
       </div>
     </div>
-    <p class="files">Download the results: <a href="https://github.com/earlcyu/ph-lottery-outlets/blob/main/results/tables/models.csv">models.csv</a>, <a href="https://github.com/earlcyu/ph-lottery-outlets/blob/main/results/tables/quintile_rates.csv">quintile_rates.csv</a>, <a href="https://github.com/earlcyu/ph-lottery-outlets/blob/main/results/tables/road_distance.csv">road_distance.csv</a>, the tile and barangay tables in <a href="https://github.com/earlcyu/ph-lottery-outlets/tree/main/data/derived">data/derived/</a>, and <a href="https://github.com/earlcyu/ph-lottery-outlets/blob/main/docs/data-quality.md">data-quality.md</a>. To rerun everything, <code class="mono">./run_all.sh</code> as the <a href="https://github.com/earlcyu/ph-lottery-outlets#how-to-reproduce">README</a> describes; on the same downloads it reproduces the committed tables byte for byte.</p>
   </div>
 </section>
 
@@ -301,7 +295,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 
     <div class="head">
       <p class="kicker">LIMITATIONS /</p>
       <h2 id="limits-h">What this can't say, and what to hold loosely</h2>
-      <p>The paper lists them under <a href="https://docs.google.com/document/d/1n3PbKqhp37V4d2aXd0CinbDopqH9i0nJeQ-0ClixUCs/edit?usp=sharing">limitations</a>.</p>
     </div>
     <div class="two">
       <div class="prose">
